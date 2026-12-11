@@ -12,6 +12,8 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/components.css';
 import './styles/motion.css';
+import './styles/theme.css';
+import './styles/scenes.css';
 import './styles/call.css';
 
 createRoot(document.getElementById('root')).render(

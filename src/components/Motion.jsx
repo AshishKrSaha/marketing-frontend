@@ -72,7 +72,7 @@ export function ScrollStory({ lines, steps }) {
           ))}
         </h2>
 
-        <div className="story-pie" style={{ '--p': progress }} aria-hidden="true" />
+        <SketchCandle progress={progress} />
 
         <ol className="story-steps">
           {steps.map((s, i) => (
@@ -84,6 +84,47 @@ export function ScrollStory({ lines, steps }) {
         </ol>
       </div>
     </section>
+  );
+}
+
+/* ---------- A candle that goes from sketch to lit as progress goes 0 → 1 ---------- */
+// Step one draws the pencil outline, step two pours the wax, step three lights it.
+function SketchCandle({ progress }) {
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const style = {
+    '--p1': clamp(progress / 0.33).toFixed(3),
+    '--p2': clamp((progress - 0.33) / 0.33).toFixed(3),
+    '--p3': clamp((progress - 0.66) / 0.25).toFixed(3),
+  };
+  return (
+    <svg className="sketch-candle" viewBox="0 0 120 150" style={style} aria-hidden="true">
+      <defs>
+        <radialGradient id="sk-glow">
+          <stop offset="0" stopColor="#ffd27a" stopOpacity="0.8" />
+          <stop offset="1" stopColor="#ffd27a" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="sk-flame" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stopColor="#ff9a4d" />
+          <stop offset="0.55" stopColor="#f2c230" />
+          <stop offset="1" stopColor="#ffe9a6" />
+        </linearGradient>
+      </defs>
+      <circle className="sk-glow" cx="60" cy="40" r="36" fill="url(#sk-glow)" />
+      <path className="sk-guide" d="M60 8 V146 M14 60 H106 M14 140 H106" />
+      <rect className="sk-wax" x="31" y="64" width="58" height="74" rx="10" />
+      <g className="sk-label">
+        <rect x="28" y="88" width="64" height="24" fill="#fff4ea" />
+        <rect x="52" y="94" width="9" height="9" rx="2.6" fill="#2f6bf0" />
+        <rect x="57" y="99" width="9" height="9" rx="2.6" fill="#ec8365" />
+      </g>
+      <path className="sk-ink" pathLength="1" d="M28 48 H92 V124 Q92 140 76 140 H44 Q28 140 28 124 Z M24 48 H96 M60 64 V54" />
+      <g className="sk-flame">
+        <g className="sk-flame-inner">
+          <path d="M60 54 C51 48 52 34 60 20 C68 34 69 48 60 54Z" fill="url(#sk-flame)" />
+          <path d="M60 52 C56.5 48 56.5 42 60 37 C63.5 42 63.5 48 60 52Z" fill="#fff8e1" />
+        </g>
+      </g>
+    </svg>
   );
 }
 
@@ -127,4 +168,24 @@ export function RiseWords({ text, delay = 0.1 }) {
       </span>{' '}
     </span>
   ));
+}
+
+/* ---------- A running stitch that sews itself across when scrolled into view ---------- */
+export function StitchLine() {
+  const [ref, inView] = useInView({ threshold: 0.5 });
+  const d = 'M4 22 C 90 2, 170 38, 270 18 S 440 4, 536 20';
+  return (
+    <svg ref={ref} className={`stitch-line${inView ? ' in' : ''}`} viewBox="0 0 560 36" aria-hidden="true">
+      <defs>
+        <mask id="stitch-reveal" maskUnits="userSpaceOnUse" x="-20" y="-20" width="600" height="80">
+          <path className="stitch-mask" d={d} pathLength="1" />
+        </mask>
+      </defs>
+      <path className="stitch" d={d} mask="url(#stitch-reveal)" />
+      <g className="needle" transform="translate(536 20) rotate(-20)">
+        <line x1="0" y1="0" x2="22" y2="0" stroke="#dfe5f7" strokeWidth="2.5" strokeLinecap="round" />
+        <ellipse cx="18" cy="0" rx="3" ry="1.2" fill="#141b3d" />
+      </g>
+    </svg>
+  );
 }

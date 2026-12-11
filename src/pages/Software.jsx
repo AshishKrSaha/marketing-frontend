@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { useApi } from '../lib/api.js';
 import EnquiryForm from '../components/EnquiryForm.jsx';
+import { PunchCards } from '../components/Scenes.jsx';
 import { ErrorNote, Field, Loading, PageHead, ServiceGrid, Swatch } from '../components/ui.jsx';
 
 export function Software() {
@@ -27,6 +28,7 @@ export function Software() {
         title="Software projects"
         lede="We build online shops, small SaaS products and chatbots, and we rescue MERN apps that stalled halfway. Any full-stack app you need, from first idea to launch."
         dye="indigo"
+        scene={<PunchCards />}
       >
         <div className="btn-row">
           <a href="#quote" className="btn btn-light">Get a quote</a>

@@ -1,0 +1,1020 @@
+/* =========================================================
+   Admin polish layer: richer canvas, warmer surfaces, more
+   life in headings, lift on hover, gradient accents.
+   Layers on top of admin.css (nothing above is removed).
+   ========================================================= */
+
+:root {
+  --a-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --a-ease-float: cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  --a-ease-smooth: cubic-bezier(0.2, 0.75, 0.2, 1);
+  --a-grad-brand: linear-gradient(135deg, var(--blue-strong) 0%, var(--violet) 100%);
+  --a-grad-warm: linear-gradient(135deg, #ff9a66 0%, #ec4f7a 50%, #7c5cf0 100%);
+  --a-grad-cool: linear-gradient(135deg, #4cc3ff 0%, #2255e9 50%, #7c5cf0 100%);
+  --a-shadow-float: 0 20px 40px -22px rgba(11, 30, 80, 0.3);
+  --a-shadow-ring: 0 0 0 1px var(--line), 0 2px 4px rgba(7, 12, 15, 0.03), 0 14px 28px -18px rgba(7, 12, 15, 0.14);
+}
+
+/* =========================================================
+   Admin canvas: soft radial washes, not a flat grey
+   ========================================================= */
+.admin {
+  background:
+    radial-gradient(1000px 500px at 100% -5%, rgba(124, 92, 240, 0.08), transparent 60%),
+    radial-gradient(900px 400px at -5% 10%, rgba(47, 107, 240, 0.08), transparent 60%),
+    radial-gradient(700px 400px at 50% 100%, rgba(236, 131, 101, 0.05), transparent 60%),
+    #f1f3f8;
+  background-attachment: fixed;
+}
+
+/* =========================================================
+   Sidebar: a soft floating glass column
+   ========================================================= */
+.admin-side {
+  padding: 0.9rem 0 0.9rem 0.9rem;
+}
+.side-top {
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: linear-gradient(180deg, #ffffff, #fbfcff);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset;
+  padding: 1.15rem 1.15rem 0.7rem;
+}
+.side-body {
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: linear-gradient(180deg, #ffffff, #fcfcff);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.4) inset,
+    0 24px 50px -28px rgba(11, 30, 80, 0.35);
+}
+.side-brand {
+  font-size: 1.1rem;
+  letter-spacing: -0.035em;
+}
+.side-brand small {
+  color: var(--blue-strong);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.65rem;
+}
+
+/* Side nav links: softer hover lift */
+.side-group h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--faint);
+  font-size: 0.68rem;
+  margin: 0.4rem 0 0.4rem 0.9rem;
+}
+.side-link {
+  padding: 0.55rem 0.85rem;
+  border-radius: 14px;
+  transition:
+    background-color 0.2s var(--a-ease-smooth),
+    transform 0.25s var(--a-ease-bounce),
+    color 0.2s;
+}
+.side-link:hover {
+  background: linear-gradient(135deg, #f3f6ff, #eef2fe);
+  transform: translateX(2px);
+}
+.side-link.active {
+  background: linear-gradient(135deg, #e7eefe, #ddeafe);
+  color: var(--blue-deep);
+  box-shadow: inset 0 0 0 1px rgba(47, 107, 240, 0.15);
+}
+.side-link.active svg {
+  color: var(--blue-strong);
+  transform: scale(1.08);
+}
+.side-link svg {
+  transition: transform 0.3s var(--a-ease-bounce);
+}
+.side-count {
+  background: linear-gradient(135deg, var(--coral), var(--coral-deep));
+  box-shadow: 0 4px 10px -4px rgba(201, 81, 47, 0.5);
+}
+
+/* User strip at the bottom of the sidebar */
+.side-user {
+  background: linear-gradient(180deg, #fafbfd, #f3f5fa);
+  padding: 1rem 1rem;
+}
+.side-user .avatar {
+  background: var(--a-grad-brand);
+  color: #fff;
+  box-shadow: 0 6px 14px -8px rgba(47, 107, 240, 0.55);
+}
+
+/* =========================================================
+   Admin head / page title row
+   ========================================================= */
+.admin-head {
+  padding-block: 0.35rem 0.25rem;
+  margin-bottom: var(--space-6);
+}
+.head-icon {
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ffffff, #f3f6ff);
+  color: var(--blue-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 8px 20px -14px rgba(11, 30, 80, 0.4),
+    0 0 0 1px rgba(47, 107, 240, 0.1);
+  transition: transform 0.4s var(--a-ease-bounce);
+}
+.admin-head:hover .head-icon {
+  transform: rotate(-6deg) scale(1.06);
+}
+.admin-head h1 {
+  font-size: 1.85rem;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+}
+.admin-head p {
+  font-size: 0.95rem;
+}
+
+/* =========================================================
+   Overview: welcome band and panels
+   ========================================================= */
+.welcome {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 180, 143, 0.2), transparent 50%),
+    radial-gradient(circle at 85% 90%, rgba(124, 92, 240, 0.35), transparent 60%),
+    linear-gradient(135deg, #2255e9 0%, #0b39eb 50%, #5a3ad6 100%);
+  border-radius: 28px;
+  padding: 2.5rem 2.5rem 2.25rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 30px 60px -30px rgba(11, 30, 80, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+.welcome h1 {
+  font-size: clamp(1.75rem, 3vw, 2.3rem);
+  letter-spacing: -0.035em;
+}
+.welcome p {
+  font-size: 1.05rem;
+}
+/* Decorative sparkle in the welcome band */
+.welcome::before {
+  content: '';
+  position: absolute;
+  width: 2rem;
+  height: 2rem;
+  top: 1.25rem;
+  right: 38%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffd27a'%3E%3Cpath d='M12 2 L13.5 9.5 L21 11 L13.5 12.5 L12 20 L10.5 12.5 L3 11 L10.5 9.5 Z'/%3E%3C/svg%3E") center/contain no-repeat;
+  opacity: 0.85;
+  animation: a-spin 10s linear infinite;
+  z-index: 1;
+  pointer-events: none;
+}
+@keyframes a-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Panels — soft ring, hover lift */
+.panel {
+  border-radius: 22px;
+  background: linear-gradient(180deg, #ffffff, #fcfcff);
+  border-color: transparent;
+  box-shadow: var(--a-shadow-ring);
+  transition: transform 0.4s var(--a-ease-float), box-shadow 0.4s;
+}
+.panel:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px var(--line), 0 4px 10px rgba(7, 12, 15, 0.04), 0 22px 44px -22px rgba(7, 12, 15, 0.2);
+}
+.panel h2 {
+  font-size: 1.1rem;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+}
+.panel-head h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.panel-link {
+  transition: transform 0.3s var(--a-ease-smooth), color 0.2s;
+}
+.panel-link:hover {
+  transform: translateX(3px);
+  color: var(--violet-deep);
+}
+
+/* To-do items */
+.todo-item {
+  border-radius: 16px;
+  padding: 0.7rem 0.9rem;
+  transition:
+    background-color 0.2s,
+    transform 0.3s var(--a-ease-bounce);
+}
+.todo-item:hover {
+  background: linear-gradient(135deg, #fdf0ea, #fde8e2);
+  transform: translateX(4px);
+}
+.todo-item:hover .todo-icon {
+  animation: a-wiggle 0.5s var(--a-ease-bounce);
+}
+.todo-icon {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffe3d6, #fecac1);
+  color: var(--coral-deep);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.todo-n {
+  background: linear-gradient(135deg, var(--ink), var(--ink-2));
+  border-radius: 12px;
+  box-shadow: 0 6px 14px -8px rgba(7, 12, 15, 0.5);
+  min-width: 2.15rem;
+  height: 2.15rem;
+}
+.todo-item.clear .todo-icon {
+  background: linear-gradient(135deg, #e3f4ec, #c6e9d3);
+  color: var(--green);
+}
+@keyframes a-wiggle {
+  40% { transform: rotate(-10deg) scale(1.08); }
+}
+
+/* Feed */
+.feed-item {
+  border-radius: 12px;
+  padding: 0.75rem 0.5rem;
+  transition: background-color 0.2s, transform 0.3s var(--a-ease-smooth);
+}
+.feed-item:hover {
+  background: #f7f9ff;
+  transform: translateX(3px);
+}
+.feed li + li .feed-item {
+  border-top: 0;
+}
+.feed li + li {
+  border-top: 1px dashed var(--line);
+}
+
+/* Interest bar — nicer gradient fill */
+.interest-bar {
+  height: 1rem;
+  border-radius: var(--pill);
+  padding: 2px;
+  background: #eef1f7;
+  gap: 3px;
+  box-shadow: inset 0 1px 2px rgba(7, 12, 15, 0.05);
+}
+.interest-bar span {
+  border-radius: var(--pill);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Catalogue list items */
+.catalogue li {
+  padding: 0.65rem 0;
+  transition: transform 0.3s var(--a-ease-smooth);
+}
+.catalogue li:hover {
+  transform: translateX(3px);
+}
+.catalogue .todo-icon {
+  background: linear-gradient(135deg, var(--blue-tint), #d6e3fd);
+  color: var(--blue-deep);
+}
+
+/* =========================================================
+   Tables + Users row
+   ========================================================= */
+.toolbar {
+  margin-bottom: var(--space-5);
+}
+.search {
+  background: linear-gradient(180deg, #ffffff, #fbfcff);
+  border-radius: 14px;
+  border-color: transparent;
+  box-shadow: var(--a-shadow-ring);
+  transition: box-shadow 0.25s, border-color 0.2s;
+}
+.search:focus-within {
+  box-shadow: 0 0 0 1px var(--blue-strong), 0 0 0 5px rgba(47, 107, 240, 0.15);
+}
+.table-wrap {
+  background: linear-gradient(180deg, #ffffff, #fcfcff);
+  border-radius: 22px;
+  border-color: transparent;
+  box-shadow: var(--a-shadow-ring);
+}
+.table th {
+  background: linear-gradient(180deg, #fbfcff, #f4f6fc);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  padding: 1rem 1.25rem;
+  color: var(--muted);
+}
+.table td {
+  padding: 1rem 1.25rem;
+}
+.table tbody tr {
+  transition: background-color 0.2s ease;
+}
+.table tbody tr:hover {
+  background: linear-gradient(90deg, #f7f9ff, #fcfbff);
+}
+.table tbody tr[data-clickable]:hover {
+  background: linear-gradient(90deg, #eef4ff, #f7f3ff);
+}
+
+/* Avatar + person */
+.person .avatar {
+  background: linear-gradient(135deg, var(--blue-tint), #d6e3fd);
+  color: var(--blue-deep);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 4px 10px -6px rgba(7, 12, 15, 0.2);
+  transition: transform 0.4s var(--a-ease-bounce);
+}
+.table tbody tr:hover .avatar {
+  transform: rotate(-5deg) scale(1.05);
+}
+
+/* Interest pill: a stronger coloured chip. --c is set inline on the JSX. */
+.interest-pill {
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--pill);
+  background: color-mix(in srgb, var(--c, var(--blue-strong)) 10%, transparent);
+  color: var(--c, var(--blue-strong));
+  font-weight: 700;
+}
+.interest-pill::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, var(--blue-strong)) 20%, transparent);
+}
+
+/* =========================================================
+   Chips (filter pills)
+   ========================================================= */
+.fchip {
+  border-radius: var(--pill);
+  padding: 0.45rem 1rem;
+  font-size: 0.82rem;
+  background: linear-gradient(180deg, #ffffff, #fbfcff);
+  border-color: transparent;
+  box-shadow: var(--a-shadow-ring);
+  transition:
+    transform 0.3s var(--a-ease-bounce),
+    background 0.25s;
+}
+.fchip:hover {
+  transform: translateY(-2px);
+}
+.fchip[aria-pressed='true'] {
+  background: linear-gradient(135deg, var(--ink), var(--ink-2));
+  color: #fff;
+  box-shadow: 0 10px 22px -10px rgba(7, 12, 15, 0.45);
+}
+
+/* =========================================================
+   Inbox split view
+   ========================================================= */
+.split-inbox {
+  border-radius: 24px;
+  border-color: transparent;
+  box-shadow: var(--a-shadow-ring);
+  background: linear-gradient(180deg, #ffffff, #fdfdff);
+}
+.inbox-list {
+  border-right-color: #eef0f6;
+}
+.inbox-row {
+  padding: 1rem 1.1rem;
+  transition: background-color 0.18s, transform 0.3s var(--a-ease-smooth);
+}
+.inbox-row:hover {
+  background: linear-gradient(90deg, #f7f9ff, #fff);
+  transform: translateX(2px);
+}
+.inbox-row[aria-current='true'] {
+  background: linear-gradient(90deg, var(--blue-tint), #f3f1ff);
+}
+.inbox-row[aria-current='true']::before {
+  width: 4px;
+  top: 0.9rem;
+  bottom: 0.9rem;
+  background: linear-gradient(180deg, var(--blue-strong), var(--violet));
+  box-shadow: 0 0 10px rgba(47, 107, 240, 0.4);
+}
+
+/* Detail pane */
+.detail-head h2 {
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+}
+.message {
+  background: linear-gradient(135deg, #f7f9fe, #f1f3fb);
+  border: 1px solid rgba(47, 107, 240, 0.08);
+  border-radius: 18px;
+  padding: 1.1rem 1.3rem;
+}
+.receipt {
+  border-color: transparent;
+  box-shadow: var(--a-shadow-ring);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #ffffff, #fcfcff);
+}
+.when-card {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(135deg, #f0f5ff, #f1ebff);
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(7, 12, 15, 0.03), 0 10px 24px -14px rgba(47, 107, 240, 0.3);
+}
+
+/* =========================================================
+   Modal polish
+   ========================================================= */
+.modal-backdrop {
+  background: rgba(10, 16, 32, 0.5);
+  -webkit-backdrop-filter: saturate(1.1) blur(6px);
+          backdrop-filter: saturate(1.1) blur(6px);
+}
+.modal {
+  border-radius: 28px;
+  padding: 1.8rem 1.8rem 1.5rem;
+  background: linear-gradient(180deg, #ffffff, #fcfcff);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 40px 90px -30px rgba(7, 12, 15, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+.modal h2 {
+  font-size: 1.3rem;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+.modal-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--blue-tint), #d6e3fd);
+  color: var(--blue-deep);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 8px 16px -8px rgba(47, 107, 240, 0.35);
+}
+.modal-icon.danger {
+  background: linear-gradient(135deg, var(--coral-tint), #fecac1);
+  color: var(--coral-deep);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 8px 16px -8px rgba(201, 81, 47, 0.35);
+}
+
+/* =========================================================
+   Buttons inside admin.
+   Important: scope the solid-blue treatment so it does not
+   over-paint btn-light (white chip on dark bands) or btn-ghost
+   (outline). Only the plain default .btn gets the gradient.
+   ========================================================= */
+.admin .btn {
+  border-radius: 14px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+.admin .btn:not(.btn-ghost):not(.btn-quiet):not(.btn-danger):not(.btn-light):not(.btn-dark):not(.btn-danger-solid) {
+  background: linear-gradient(135deg, var(--blue-strong), var(--blue-deep));
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 10px 22px -10px rgba(34, 85, 233, 0.6);
+}
+.admin .btn:not(.btn-ghost):not(.btn-quiet):not(.btn-danger):not(.btn-light):not(.btn-dark):not(.btn-danger-solid):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -12px rgba(34, 85, 233, 0.6);
+}
+
+/* Ghost button in admin: light surface by default… */
+.admin .btn-ghost {
+  background: linear-gradient(180deg, #ffffff, #f8fafd);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.admin .btn-ghost:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, #ffffff, #f0f3fa);
+  border-color: var(--blue-line);
+  color: var(--blue-strong);
+}
+/* …but on dark/blue bands it has to stay outlined white. */
+.welcome .btn-ghost,
+.band .btn-ghost,
+.cta-dark .btn-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #fff;
+  -webkit-backdrop-filter: blur(6px);
+          backdrop-filter: blur(6px);
+}
+.welcome .btn-ghost:hover,
+.band .btn-ghost:hover,
+.cta-dark .btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #fff;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Light button: a white pill with blue text. */
+.admin .btn-light {
+  background: linear-gradient(180deg, #ffffff, #f2f6ff);
+  color: var(--blue-deep);
+  border: 0;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 12px 24px -12px rgba(7, 12, 15, 0.35);
+}
+.admin .btn-light:hover {
+  background: linear-gradient(180deg, #ffffff, #e6edff);
+  color: var(--blue-deep);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 18px 30px -14px rgba(7, 12, 15, 0.4);
+}
+
+.admin .btn-danger-solid {
+  background: linear-gradient(135deg, var(--coral-deep), #a9442b);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 10px 22px -10px rgba(201, 81, 47, 0.6);
+}
+.admin .btn:active {
+  transform: translateY(0);
+}
+
+/* Icon buttons */
+.icon-btn {
+  border-radius: 12px;
+  background: linear-gradient(180deg, #ffffff, #f8fafd);
+  border-color: var(--line);
+  box-shadow: 0 1px 2px rgba(7, 12, 15, 0.03);
+  transition:
+    transform 0.3s var(--a-ease-bounce),
+    background 0.2s,
+    color 0.2s,
+    box-shadow 0.25s;
+}
+.icon-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, var(--blue-tint), #d6e3fd);
+  color: var(--blue-deep);
+  box-shadow: 0 10px 20px -10px rgba(47, 107, 240, 0.35);
+}
+.icon-btn.danger:hover {
+  background: linear-gradient(135deg, var(--coral-tint), #fecac1);
+  color: var(--coral-deep);
+  box-shadow: 0 10px 20px -10px rgba(201, 81, 47, 0.35);
+}
+
+/* =========================================================
+   Form fields inside admin
+   ========================================================= */
+.admin .field input:not([type='checkbox']):not([type='radio']):not([type='file']),
+.admin .field select,
+.admin .field textarea,
+.admin .input {
+  background: linear-gradient(180deg, #ffffff, #fbfcff);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.25s,
+    background 0.2s;
+}
+.admin .field input:focus,
+.admin .field select:focus,
+.admin .field textarea:focus {
+  background: #fff;
+  border-color: var(--blue-strong);
+  box-shadow: 0 0 0 4px rgba(47, 107, 240, 0.18);
+}
+
+/* =========================================================
+   Status pills — gradient fills with coloured borders
+   ========================================================= */
+.admin .status {
+  padding: 0.3rem 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  border: 1px solid transparent;
+  background: var(--status-bg, #eef0f3);
+  color: var(--status-fg, var(--muted));
+  border-radius: var(--pill);
+}
+.admin .status[data-tone='new'] {
+  --status-bg: linear-gradient(135deg, #e7eefe, #d6e3fd);
+  --status-fg: var(--blue-deep);
+  border-color: rgba(47, 107, 240, 0.25);
+}
+.admin .status[data-tone='good'] {
+  --status-bg: linear-gradient(135deg, #e0f3e7, #c6e9d3);
+  --status-fg: var(--green);
+  border-color: rgba(31, 138, 91, 0.3);
+}
+.admin .status[data-tone='wait'] {
+  --status-bg: linear-gradient(135deg, #fdf0d5, #f9deae);
+  --status-fg: #8a5a10;
+  border-color: rgba(183, 121, 31, 0.3);
+}
+.admin .status[data-tone='off'] {
+  --status-bg: linear-gradient(135deg, #eef0f3, #dfe1e7);
+  --status-fg: #5d636e;
+  border-color: rgba(93, 99, 110, 0.25);
+}
+
+/* =========================================================
+   Alerts in admin
+   ========================================================= */
+.admin .alert {
+  border-radius: 14px;
+  padding: 0.8rem 1.1rem;
+  background: linear-gradient(135deg, var(--coral-tint), #fedbd0);
+  box-shadow: 0 1px 2px rgba(7, 12, 15, 0.04);
+  border: 1px solid rgba(201, 81, 47, 0.2);
+}
+.admin .alert.success {
+  background: linear-gradient(135deg, var(--green-tint), #d1ecd8);
+  border-color: rgba(31, 138, 91, 0.25);
+}
+
+/* =========================================================
+   Planned (compact amber notice)
+   ========================================================= */
+.admin .planned {
+  background: linear-gradient(135deg, #fdf3dc, #fce4b8);
+  border-color: rgba(183, 121, 31, 0.3);
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(7, 12, 15, 0.03);
+}
+
+/* =========================================================
+   Menu strip (horizontal top menu above admin main)
+   ========================================================= */
+.menu-item {
+  border-radius: 10px;
+  transition: background-color 0.2s, color 0.2s;
+}
+.menu-count {
+  background: linear-gradient(135deg, var(--coral), var(--coral-deep));
+  color: #fff;
+  box-shadow: 0 4px 10px -4px rgba(201, 81, 47, 0.45);
+}
+
+/* =========================================================
+   Count-ups and large numbers get a gradient wash
+   ========================================================= */
+.catalogue strong {
+  background: linear-gradient(135deg, var(--ink), var(--blue-deep));
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+/* =========================================================
+   Empty states
+   ========================================================= */
+.empty-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #f0f3fa, #e4e8f2);
+  color: var(--blue-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.inbox-empty {
+  color: var(--muted);
+}
+.inbox-empty p {
+  font-size: 0.95rem;
+}
+
+/* Welcome actions sit on a dark band — give them extra visibility. */
+.welcome-actions {
+  z-index: 2;
+  position: relative;
+}
+
+/* =========================================================
+   Scrollbars inside admin side nav / inbox list
+   ========================================================= */
+.admin *::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #d4d7e0, #c3c7d1);
+  border-radius: 12px;
+  border: 2px solid var(--canvas, #f1f3f8);
+}
+.admin *::-webkit-scrollbar-thumb:hover {
+  background: var(--a-grad-brand);
+}
+
+/* =========================================================
+   Nav badge (red count in the top strip)
+   ========================================================= */
+.nav-badge {
+  background: linear-gradient(135deg, var(--coral), var(--coral-deep));
+  color: #fff;
+  box-shadow: 0 4px 10px -4px rgba(201, 81, 47, 0.55);
+}
+
+/* =========================================================
+   Hover ripple on panel-head icons / small icons
+   ========================================================= */
+.panel-head svg:first-child,
+.panel-head .side-link svg {
+  color: var(--blue-strong);
+}
+
+/* =========================================================
+   Selection colour inside admin
+   ========================================================= */
+.admin ::selection {
+  background: rgba(47, 107, 240, 0.25);
+  color: var(--ink);
+}
+
+/* =========================================================
+   Add / edit popup (.drawer is a centred window, see admin.css).
+   It rises up out of the page with a spring, then the fields
+   settle in. Layout (head / scrolling form / sticky save bar)
+   is left to admin.css; only the surface and motion change here.
+   ========================================================= */
+.drawer-backdrop {
+  background: rgba(10, 16, 32, 0.45);
+  -webkit-backdrop-filter: saturate(1.1) blur(6px);
+          backdrop-filter: saturate(1.1) blur(6px);
+  animation: drawer-fade 0.3s ease-out;
+}
+@keyframes drawer-fade {
+  from { opacity: 0; }
+}
+.drawer {
+  border-radius: 24px;
+  box-shadow:
+    0 40px 100px -24px rgba(7, 12, 15, 0.55),
+    0 0 0 1px rgba(7, 12, 15, 0.04);
+  animation: drawer-rise 0.6s var(--a-ease-float) both;
+  transform-origin: 50% 100%;
+}
+@keyframes drawer-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(56px) scale(0.94);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+.drawer-head h2 {
+  font-size: 1.3rem;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+/* Save bar: keep admin.css's edge-to-edge margin/padding; it sits
+   flat under the form with a hairline, never a floating chip. */
+.drawer-foot {
+  margin-top: 0.75rem;
+  box-shadow: 0 -14px 24px -22px rgba(11, 30, 80, 0.4);
+}
+
+/* Each field inside a drawer floats up into place, staggered.
+   We skip the sticky .drawer-foot so it stays anchored. */
+.drawer .form > *:not(.drawer-foot) {
+  animation: field-rise 0.5s var(--a-ease-float) both;
+}
+.drawer .form > *:nth-child(1) { animation-delay: 0.18s; }
+.drawer .form > *:nth-child(2) { animation-delay: 0.24s; }
+.drawer .form > *:nth-child(3) { animation-delay: 0.3s; }
+.drawer .form > *:nth-child(4) { animation-delay: 0.36s; }
+.drawer .form > *:nth-child(5) { animation-delay: 0.42s; }
+.drawer .form > *:nth-child(6) { animation-delay: 0.48s; }
+.drawer .form > *:nth-child(7) { animation-delay: 0.54s; }
+.drawer .form > *:nth-child(8) { animation-delay: 0.6s; }
+.drawer .form > *:nth-child(n+9) { animation-delay: 0.66s; }
+@keyframes field-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The modal dialog gets the same cinematic entry */
+.modal-backdrop {
+  animation: drawer-fade 0.28s ease-out;
+}
+.modal {
+  animation: modal-rise 0.5s var(--a-ease-float) both;
+}
+@keyframes modal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+}
+
+/* =========================================================
+   The Add button (page header): a quiet pulsing halo
+   ========================================================= */
+.admin-head-actions .btn:not(.btn-ghost):not(.btn-quiet) {
+  animation: cta-halo 2.8s ease-out infinite;
+}
+@keyframes cta-halo {
+  0%, 100% {
+    box-shadow:
+      0 10px 22px -10px rgba(34, 85, 233, 0.6),
+      0 0 0 0 rgba(47, 107, 240, 0.35);
+  }
+  70% {
+    box-shadow:
+      0 14px 28px -12px rgba(34, 85, 233, 0.55),
+      0 0 0 10px rgba(47, 107, 240, 0);
+  }
+}
+
+/* =========================================================
+   Aesthetic touches across more admin surfaces
+   ========================================================= */
+
+/* Side nav: a gradient top bar accent */
+.side-top::before {
+  content: '';
+  position: absolute;
+  left: 1.15rem;
+  right: 1.15rem;
+  top: 0;
+  height: 3px;
+  border-radius: 0 0 var(--pill) var(--pill);
+  background: linear-gradient(90deg, var(--coral), var(--violet), var(--blue-strong));
+  opacity: 0.85;
+}
+.side-top {
+  position: relative;
+}
+
+/* Soft gradient outline around active side-link */
+.side-link.active {
+  position: relative;
+}
+.side-link.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 60%;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, var(--blue-strong), var(--violet));
+}
+
+/* Table row stagger entry on first render */
+.table tbody tr {
+  animation: row-in 0.4s var(--a-ease-smooth) both;
+}
+.table tbody tr:nth-child(1) { animation-delay: 0.03s; }
+.table tbody tr:nth-child(2) { animation-delay: 0.06s; }
+.table tbody tr:nth-child(3) { animation-delay: 0.09s; }
+.table tbody tr:nth-child(4) { animation-delay: 0.12s; }
+.table tbody tr:nth-child(5) { animation-delay: 0.15s; }
+.table tbody tr:nth-child(6) { animation-delay: 0.18s; }
+.table tbody tr:nth-child(7) { animation-delay: 0.21s; }
+.table tbody tr:nth-child(8) { animation-delay: 0.24s; }
+.table tbody tr:nth-child(n+9) { animation-delay: 0.27s; }
+@keyframes row-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+/* Inbox rows stagger in the same way */
+.inbox-row {
+  animation: row-in 0.4s var(--a-ease-smooth) both;
+}
+.inbox-row:nth-child(1) { animation-delay: 0.05s; }
+.inbox-row:nth-child(2) { animation-delay: 0.1s; }
+.inbox-row:nth-child(3) { animation-delay: 0.15s; }
+.inbox-row:nth-child(4) { animation-delay: 0.2s; }
+.inbox-row:nth-child(5) { animation-delay: 0.25s; }
+.inbox-row:nth-child(n+6) { animation-delay: 0.3s; }
+
+/* Panels fade and lift in on the overview */
+.overview-grid .panel,
+.stack-panels .panel {
+  animation: panel-rise 0.65s var(--a-ease-float) both;
+}
+.overview-grid .panel:nth-child(1),
+.stack-panels .panel:nth-child(1) { animation-delay: 0.1s; }
+.overview-grid .panel:nth-child(2),
+.stack-panels .panel:nth-child(2) { animation-delay: 0.22s; }
+.overview-grid .panel:nth-child(3),
+.stack-panels .panel:nth-child(3) { animation-delay: 0.34s; }
+.overview-grid .panel:nth-child(4),
+.stack-panels .panel:nth-child(4) { animation-delay: 0.46s; }
+@keyframes panel-rise {
+  from { opacity: 0; transform: translateY(18px); }
+}
+
+/* Welcome band rises in */
+.welcome {
+  animation: welcome-rise 0.7s var(--a-ease-float) both;
+}
+@keyframes welcome-rise {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+/* Admin head fades in */
+.admin-head {
+  animation: panel-rise 0.55s var(--a-ease-float) 0.05s both;
+}
+
+/* Toolbar fades in */
+.toolbar {
+  animation: panel-rise 0.55s var(--a-ease-float) 0.08s both;
+}
+
+/* Prettier "flash" highlight after saving (already a .flash class in the table) */
+.table tbody tr.flash {
+  animation: flash-row 1.4s ease-out;
+}
+@keyframes flash-row {
+  0% { background: linear-gradient(90deg, rgba(47, 107, 240, 0.18), rgba(124, 92, 240, 0.18)); }
+  100% { background: transparent; }
+}
+
+/* =========================================================
+   Pages' internal section-head (inside panels)
+   ========================================================= */
+.panel-head h2 {
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+.panel-head h2::before {
+  content: '';
+  display: inline-block;
+  width: 0.35rem;
+  height: 1.1rem;
+  border-radius: var(--pill);
+  background: linear-gradient(180deg, var(--blue-strong), var(--violet));
+  margin-right: 0.6rem;
+  vertical-align: -0.2rem;
+}
+
+/* =========================================================
+   Reduced motion
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .side-link,
+  .side-link svg,
+  .panel,
+  .panel-link,
+  .todo-item,
+  .todo-icon,
+  .feed-item,
+  .catalogue li,
+  .admin .btn,
+  .icon-btn,
+  .person .avatar,
+  .fchip,
+  .admin-head:hover .head-icon,
+  .inbox-row,
+  .drawer,
+  .modal,
+  .table tbody tr,
+  .overview-grid .panel,
+  .stack-panels .panel,
+  .welcome,
+  .admin-head,
+  .toolbar,
+  .drawer .form > * {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+  .welcome::before,
+  .admin-head-actions .btn::before {
+    animation: none !important;
+  }
+}

@@ -8,6 +8,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { useSettings } from '../context/SettingsContext.jsx';
 import { useSocket } from '../context/RealtimeContext.jsx';
 import { Empty, ErrorNote, Field, Loading, PageHead, Planned, Status } from '../components/ui.jsx';
+import { CallCard } from '../components/StudioScenes.jsx';
 
 function RequestForm({ onCreated }) {
   const [params] = useSearchParams();
@@ -182,6 +183,7 @@ export default function Meetings() {
     <div className="page">
       <PageHead
         tag="Video & audio calls"
+        scene={<CallCard />}
         title="Book a call with us"
         lede="Ask for a video or audio call about advertising, a software project or a custom design. Add a subject so we can prepare."
       />

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowUpRight,
@@ -12,6 +12,7 @@ import {
   PenTool,
   Plus,
   ShoppingCart,
+  UserPlus,
   Users,
   Video,
 } from 'lucide-react';
@@ -20,7 +21,7 @@ import { formatDate, formatPrice } from '../lib/format.js';
 import { ENQUIRY_TYPE_LABELS, INTEREST_OPTIONS } from '../lib/constants.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
-import { ErrorNote, Status } from '../components/ui.jsx';
+import { ErrorNote, Field, Status } from '../components/ui.jsx';
 import { AdminHead, initials } from './AdminLayout.jsx';
 import { openCount, useAdminStats } from './AdminData.jsx';
 import { SkeletonList, SkeletonPanels, SkeletonRows, useConfirm } from './Feedback.jsx';
@@ -336,11 +337,159 @@ export function Overview() {
 /* ---------- Users ---------- */
 const INTEREST_LABEL = Object.fromEntries(INTEREST_OPTIONS.map((o) => [o.value, o.label]));
 
+const EMPTY_NEW_USER = {
+  name: '',
+  email: '',
+  password: '',
+  phone: '',
+  interest: INTEREST_OPTIONS[0].value,
+  role: 'user',
+};
+
+function CreateUserDialog({ onClose, onCreated }) {
+  const toast = useToast();
+  const firstField = useRef(null);
+  const [form, setForm] = useState(EMPTY_NEW_USER);
+  const [errors, setErrors] = useState({});
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    firstField.current?.focus();
+    const onKey = (e) => e.key === 'Escape' && !saving && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose, saving]);
+
+  function update(patch) {
+    setForm((f) => ({ ...f, ...patch }));
+  }
+
+  function validate() {
+    const errs = {};
+    if (!form.name.trim()) errs.name = 'Enter a name.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) errs.email = 'Enter a valid email address.';
+    if (form.password.length < 8) errs.password = 'Use at least 8 characters.';
+    setErrors(errs);
+    return Object.keys(errs).length === 0;
+  }
+
+  async function submit(e) {
+    e.preventDefault();
+    if (!validate() || saving) return;
+    setSaving(true);
+    try {
+      const saved = await api('/users', {
+        method: 'POST',
+        body: {
+          name: form.name.trim(),
+          email: form.email.trim().toLowerCase(),
+          password: form.password,
+          interest: form.interest,
+          role: form.role,
+          phone: form.phone.trim() || undefined,
+        },
+      });
+      onCreated(saved);
+      toast({ message: `${saved.name} added as ${saved.role === 'admin' ? 'an admin' : 'a customer'}.` });
+      onClose();
+    } catch (err) {
+      toast({ message: err.message });
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <div
+      className="modal-backdrop"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget && !saving) onClose();
+      }}
+    >
+      <form
+        className="modal modal-wide"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="create-user-title"
+        onSubmit={submit}
+      >
+        <span className="modal-icon" aria-hidden="true">
+          <UserPlus size={20} />
+        </span>
+        <h2 id="create-user-title">Add a new user</h2>
+        <p>Create an account. They can sign in with the email and password you set here.</p>
+        <div className="form-grid" style={{ marginTop: '1.1rem' }}>
+          <Field label="Full name" error={errors.name}>
+            <input
+              ref={firstField}
+              type="text"
+              value={form.name}
+              onChange={(e) => update({ name: e.target.value })}
+              autoComplete="off"
+              required
+              maxLength={80}
+            />
+          </Field>
+          <Field label="Email" error={errors.email}>
+            <input
+              type="email"
+              value={form.email}
+              onChange={(e) => update({ email: e.target.value })}
+              autoComplete="off"
+              required
+            />
+          </Field>
+          <Field label="Password" hint="at least 8 characters" error={errors.password}>
+            <input
+              type="text"
+              value={form.password}
+              onChange={(e) => update({ password: e.target.value })}
+              autoComplete="new-password"
+              required
+              minLength={8}
+            />
+          </Field>
+          <Field label="Phone" hint="optional">
+            <input
+              type="tel"
+              value={form.phone}
+              onChange={(e) => update({ phone: e.target.value })}
+              autoComplete="off"
+            />
+          </Field>
+          <Field label="Interested in">
+            <select value={form.interest} onChange={(e) => update({ interest: e.target.value })}>
+              {INTEREST_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>{o.label}</option>
+              ))}
+            </select>
+          </Field>
+          <Field label="Role">
+            <select value={form.role} onChange={(e) => update({ role: e.target.value })}>
+              <option value="user">Customer</option>
+              <option value="admin">Admin</option>
+            </select>
+          </Field>
+        </div>
+        <div className="modal-actions">
+          <button type="button" className="btn btn-ghost" onClick={onClose} disabled={saving}>
+            Cancel
+          </button>
+          <button type="submit" className="btn" disabled={saving}>
+            {saving ? 'Creating…' : 'Create user'}
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}
+
 export function UsersAdmin() {
   const { user: me } = useAuth();
   const confirm = useConfirm();
   const toast = useToast();
   const { data, loading, error, reload, setData } = useApi('/users');
+  const [creating, setCreating] = useState(false);
 
   async function setRole(u, role) {
     const giving = role === 'admin';
@@ -364,7 +513,17 @@ export function UsersAdmin() {
 
   return (
     <>
-      <AdminHead icon={Users} title="Users" lede="Everyone with an account. Admins can open this panel." />
+      <AdminHead icon={Users} title="Users" lede="Everyone with an account. Admins can open this panel.">
+        <button type="button" className="btn" onClick={() => setCreating(true)}>
+          <UserPlus size={16} aria-hidden="true" /> Create user
+        </button>
+      </AdminHead>
+      {creating && (
+        <CreateUserDialog
+          onClose={() => setCreating(false)}
+          onCreated={(u) => setData((list) => [u, ...(list || [])])}
+        />
+      )}
       {loading && <SkeletonRows rows={5} cols={4} />}
       <ErrorNote error={error} onRetry={reload} />
       {data && (

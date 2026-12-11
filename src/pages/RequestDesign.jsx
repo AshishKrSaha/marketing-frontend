@@ -1,6 +1,7 @@
 import { useSearchParams } from 'react-router-dom';
 import EnquiryForm from '../components/EnquiryForm.jsx';
 import { PageHead } from '../components/ui.jsx';
+import { PaintShoe } from '../components/StudioScenes.jsx';
 
 export default function RequestDesign() {
   const [params] = useSearchParams();
@@ -13,6 +14,7 @@ export default function RequestDesign() {
     <div className="page" data-dye={dye}>
       <PageHead
         tag="Made to order"
+        scene={<PaintShoe />}
         title="Request a design"
         lede="Describe what you’d like us to make: a candle in your colours, shoes painted with your design, a jumper in your size. We’ll reply with a price and timing."
         dye={dye}

@@ -33,7 +33,7 @@ import { formatPrice } from '../lib/format.js';
 import { BRAND } from '../lib/constants.js';
 import { useSettings } from '../context/SettingsContext.jsx';
 import { PostCard, ProductCard, ServiceGrid, Status, Swatch } from '../components/ui.jsx';
-import { CountUp, Marquee, ScrollStory } from '../components/Motion.jsx';
+import { CountUp, Marquee, ScrollStory, StitchLine } from '../components/Motion.jsx';
 import { Hero, Showcase } from '../components/HeroLive.jsx';
 
 const MARQUEE = [
@@ -262,6 +262,7 @@ export default function Home() {
       )}
 
       <section className="cta-dark page">
+        <StitchLine />
         <h2>Talk to us</h2>
         <p>Book a video or audio call about a custom design, a software project or advertising your app.</p>
         <div className="btn-row">

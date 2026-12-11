@@ -115,7 +115,7 @@ export function useRevealOnScroll() {
           el.classList.add('is-visible');
           const delay = Number(el.style.getPropertyValue('--i') || 0) * 70;
           // Hand the element back to its normal hover transitions afterwards.
-          setTimeout(() => el.classList.remove('reveal', 'is-visible'), 800 + delay);
+          setTimeout(() => el.classList.remove('reveal', 'is-visible'), 1500 + delay);
         });
       },
       { rootMargin: '0px 0px -6% 0px', threshold: 0.1 }

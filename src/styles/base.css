@@ -28,17 +28,17 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font);
+  font-family: var(--font-display);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.08;
   letter-spacing: -0.02em;
   margin: 0 0 var(--space-4);
   text-wrap: balance;
 }
-h1 { font-size: var(--fs-2xl); font-weight: 800; letter-spacing: -0.035em; }
-h2 { font-size: var(--fs-xl); font-weight: 800; letter-spacing: -0.03em; }
-h3 { font-size: var(--fs-lg); letter-spacing: -0.01em; }
-h4 { font-size: var(--fs-md); letter-spacing: 0; }
+h1 { font-size: var(--fs-2xl); letter-spacing: -0.02em; }
+h2 { font-size: var(--fs-xl); letter-spacing: -0.015em; }
+h3 { font-size: var(--fs-lg); font-weight: 650; letter-spacing: -0.01em; }
+h4 { font-size: var(--fs-md); font-weight: 650; letter-spacing: 0; }
 
 p {
   margin: 0 0 var(--space-4);

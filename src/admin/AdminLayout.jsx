@@ -10,6 +10,7 @@ import { ConfirmProvider, useShortcut } from './Feedback.jsx';
 import CommandPalette from './CommandPalette.jsx';
 import { ALL_LINKS, MENU, NAV } from './nav.js';
 import '../styles/admin.css';
+import '../styles/admin-polish.css';
 
 export function initials(name = '') {
   return name

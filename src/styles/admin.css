@@ -1378,6 +1378,11 @@ kbd {
   box-shadow: 0 40px 90px -30px rgba(7, 12, 15, 0.6);
   animation: pop-in 0.22s cubic-bezier(0.2, 0.75, 0.2, 1);
 }
+.modal-wide {
+  width: min(34rem, 100%);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+}
 .modal h2 {
   font-size: 1.15rem;
   letter-spacing: -0.02em;

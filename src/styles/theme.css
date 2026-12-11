@@ -1,0 +1,883 @@
+/* =========================================================
+   Studio theme. One bold moment (the loom in the hero), display
+   type with a hand-cut feel, and hover motion only on things you
+   can pick up: products, tiles, posts and designs.
+   ========================================================= */
+:root {
+  --ease-out: cubic-bezier(0.2, 0.75, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --lift-shadow: 0 26px 50px -26px rgba(20, 27, 61, 0.45);
+}
+
+/* ---------- Hero: the loom ---------- */
+.hero {
+  padding-block: var(--space-7) var(--space-9);
+}
+/* The logo-tile pattern is replaced by warp threads everywhere. */
+.hero::after,
+.showcase-wrap::after {
+  content: none;
+}
+.hero-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: var(--space-6) var(--space-7);
+  align-items: center;
+}
+.hero h1 {
+  font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+  font-weight: 700;
+  font-variation-settings: 'opsz' 96;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  word-spacing: 0.04em;
+  max-width: 13ch;
+  margin-bottom: var(--space-6);
+}
+.hero-points {
+  font-size: 1.05rem;
+  margin-bottom: var(--space-6);
+}
+@media (max-width: 860px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Hero: the studio table ---------- */
+.hero-studio {
+  --px: 0;
+  --py: 0;
+  position: relative;
+  width: 100%;
+  max-width: 38rem;
+  justify-self: end;
+}
+.hs-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+/* Depth: each layer follows the pointer by a different amount. */
+.hs-layer {
+  transition: transform 0.7s var(--ease-out);
+}
+.hs-back {
+  transform: translate(calc(var(--px) * -14px), calc(var(--py) * -10px));
+}
+.hs-mid {
+  transform: translate(calc(var(--px) * 10px), calc(var(--py) * 6px));
+}
+.hs-front {
+  transform: translate(calc(var(--px) * 24px), calc(var(--py) * 12px));
+}
+.hs-float {
+  position: absolute;
+  top: 4%;
+  left: -2%;
+  transform: translate(calc(var(--px) * 36px), calc(var(--py) * 22px));
+}
+.hs-disc {
+  fill: rgba(255, 255, 255, 0.09);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hs-grow 1s var(--ease-out) 0.05s both;
+}
+.hs-stitch-ring {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-width: 2;
+  stroke-dasharray: 7 9;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    hs-fade 1s ease-out 0.3s both,
+    hs-spin 80s linear infinite;
+}
+@keyframes hs-grow {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes hs-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes hs-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.hs-shadow {
+  fill: rgba(10, 20, 80, 0.28);
+  animation: hs-fade 0.8s ease-out 0.3s both;
+}
+.hs-table {
+  animation: hs-rise 0.8s var(--ease-out) 0.2s both;
+}
+.hs-laptop {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: hs-rise-pop 0.9s var(--ease-spring) 0.4s both;
+}
+@keyframes hs-rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+@keyframes hs-rise-pop {
+  from {
+    opacity: 0;
+    transform: translateY(50px) scale(0.92);
+  }
+}
+.hs-screen {
+  animation: hs-screen-on 0.6s ease-out 1s both;
+}
+@keyframes hs-screen-on {
+  from {
+    fill: #222d63;
+  }
+}
+.hs-site {
+  animation: hs-fade 0.5s ease-out 1.25s both;
+}
+.hs-line {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  animation: hs-grow-x 0.6s var(--ease-out) both;
+  animation-delay: calc(1.3s + var(--i, 0) * 0.12s);
+}
+@keyframes hs-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+.hs-card {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: hs-card-in 0.6s var(--ease-spring) both;
+  animation-delay: calc(1.45s + var(--i) * 0.14s);
+}
+@keyframes hs-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.8);
+  }
+}
+/* The cursor loop: move to the jumper, click add, the basket count pops, move off. */
+.hs-cursor {
+  opacity: 0;
+  transform: translate(240px, 200px);
+  animation: hs-cursor 7s ease-in-out 2.6s infinite;
+}
+@keyframes hs-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(352px, 214px);
+  }
+  6% {
+    opacity: 1;
+  }
+  30%,
+  44% {
+    transform: translate(295px, 262px);
+  }
+  72% {
+    transform: translate(232px, 198px);
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(232px, 198px);
+  }
+}
+.hs-click {
+  fill: rgba(47, 107, 240, 0.35);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hs-click 7s ease-out 2.6s infinite;
+}
+@keyframes hs-click {
+  0%,
+  31% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  33% {
+    opacity: 1;
+  }
+  42%,
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+.hs-badge {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  animation: hs-badge 7s var(--ease-spring) 2.6s infinite;
+}
+@keyframes hs-badge {
+  0%,
+  36% {
+    transform: scale(0);
+  }
+  42%,
+  92% {
+    transform: scale(1);
+  }
+  48% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(0);
+  }
+}
+.hs-badge-text {
+  font: 800 7px var(--font-body, sans-serif);
+  fill: #fff;
+}
+/* Front objects drop onto the table one after another, then lift when pointed at. */
+.hs-obj {
+  animation: hs-drop 0.85s var(--ease-out) both;
+  animation-delay: calc(0.7s + var(--i) * 0.13s);
+  transition: translate 0.4s var(--ease-spring);
+}
+.hs-obj:hover {
+  translate: 0 -8px;
+}
+@keyframes hs-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-80px);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(5px);
+  }
+  75% {
+    transform: translateY(-3px);
+  }
+  100% {
+    transform: none;
+  }
+}
+.hs-glow {
+  animation:
+    hs-fade 0.5s ease-out 1.6s both,
+    hs-glow 2.6s ease-in-out 2.1s infinite;
+}
+@keyframes hs-glow {
+  50% {
+    opacity: 0.65;
+  }
+}
+.hs-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: skewX(calc(var(--px) * -36deg));
+  transition: transform 0.5s var(--ease-out);
+  animation: hs-fade 0.4s ease-out 1.6s both;
+}
+.hs-flicker {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 1.9s ease-in-out infinite;
+}
+.hs-thread {
+  fill: none;
+  stroke: #f2c230;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1.2;
+  animation: ink-draw 1.4s ease-in-out 1.6s both;
+}
+.hs-yarn {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(calc(var(--px) * 70deg));
+  transition: transform 0.7s var(--ease-out);
+}
+.hs-note-wrap {
+  animation: hs-note-in 0.7s var(--ease-spring) 2.2s both;
+}
+@keyframes hs-note-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.9);
+  }
+}
+.hs-note {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 1rem 0.6rem 0.6rem;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 20px 36px -18px rgba(5, 10, 40, 0.6);
+  animation: hs-note-swap 0.55s var(--ease-spring) both;
+}
+@keyframes hs-note-swap {
+  from {
+    opacity: 0;
+    transform: translateY(10px) rotate(-2deg);
+  }
+}
+.hs-note-icon {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 11px;
+  color: #fff;
+}
+.hs-note b {
+  display: block;
+  font-size: 0.85rem;
+  line-height: 1.25;
+}
+.hs-note small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--muted, #5b6386);
+}
+@media (max-width: 860px) {
+  .hero-studio {
+    justify-self: center;
+    max-width: 30rem;
+  }
+  .hs-note {
+    padding: 0.45rem 0.8rem 0.45rem 0.45rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-studio *,
+  .hero-studio *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  .hs-badge {
+    transform: none;
+  }
+  .hs-cursor {
+    opacity: 1;
+    transform: translate(295px, 262px);
+  }
+}
+
+/* ---------- Inner page bands and the dark band: warp threads ---------- */
+.page-head::after,
+.cta-dark::after {
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.13) 0 1px, transparent 1px 14px);
+  background-size: auto;
+}
+.page-head h1 {
+  font-size: clamp(2.4rem, 5vw, 3.75rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+/* Outline buttons on the blue band stay white (they were dark on blue). */
+.page-head .btn-ghost {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+.page-head .btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #fff;
+  color: #fff;
+}
+
+/* Section pages carry a scene beside the title. */
+.page-head.has-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: var(--space-5) var(--space-7);
+  align-items: center;
+  padding-block: var(--space-7) var(--space-6);
+}
+.page-head-text > .btn-row {
+  margin-top: var(--space-3);
+}
+.page-head-scene {
+  position: relative;
+  min-width: 0;
+}
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+@media (max-width: 860px) {
+  .page-head.has-scene {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page-head-scene {
+    max-width: 30rem;
+  }
+}
+
+/* ---------- Crafts: the candle shelf ---------- */
+.candles .shelf {
+  fill: rgba(14, 28, 110, 0.5);
+}
+.candles .shelf-shadow {
+  fill: rgba(14, 28, 110, 0.2);
+}
+/* Candles pour up from the shelf, then the wicks light in turn. */
+.candle-body {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: pour 0.9s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 0.12s);
+}
+@keyframes pour {
+  from { transform: scaleY(0); }
+}
+.flame-glow,
+.flame-body {
+  animation: ignite 0.5s ease-out both;
+  animation-delay: calc(0.9s + var(--i) * 0.18s);
+}
+@keyframes ignite {
+  from { opacity: 0; }
+}
+.flame-body {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: skewX(var(--lean, 0deg)) scaleY(var(--gutter, 1));
+  transition: transform 0.35s var(--ease-out);
+}
+.flame-flicker {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker var(--flicker, 1.8s) ease-in-out infinite;
+}
+@keyframes flicker {
+  0%, 100% { transform: none; }
+  25% { transform: scale(0.95, 1.06); }
+  50% { transform: scale(1.04, 0.95) skewX(2deg); }
+  75% { transform: scale(0.98, 1.03) skewX(-1.5deg); }
+}
+
+/* ---------- Clothes: the washing line ---------- */
+.line-rope {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.8);
+  stroke-width: 2;
+}
+.washing-line > g {
+  filter: drop-shadow(0 10px 10px rgba(10, 20, 80, 0.25));
+}
+
+/* ---------- Software: Jacquard punched cards ---------- */
+.punch {
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+}
+.pc-chain {
+  display: grid;
+  gap: 0.6rem;
+}
+.pc-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  gap: 4px 5px;
+  padding: 0.55rem 0.7rem;
+  border-radius: 5px;
+  background: #fdf8ee;
+  box-shadow: 0 8px 18px -12px rgba(10, 20, 80, 0.6);
+  opacity: 0;
+  transform: rotate(var(--tilt)) translateX(-24px);
+  transition:
+    transform 0.5s var(--ease-spring),
+    opacity 0.35s,
+    box-shadow 0.25s;
+}
+.pc-card.fed {
+  opacity: 1;
+  transform: rotate(var(--tilt));
+}
+.pc-card.is-active {
+  transform: translateX(8px);
+  box-shadow:
+    0 0 0 2px var(--coral),
+    0 12px 24px -12px rgba(10, 20, 80, 0.7);
+}
+.pc-card i {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: rgba(20, 27, 61, 0.1);
+}
+.pc-card i.punched {
+  background: var(--ink);
+  animation: punch 0.3s var(--ease-spring);
+}
+@keyframes punch {
+  from {
+    transform: scale(1.8);
+    background: var(--coral);
+  }
+}
+/* The thread that laces each card to the next. */
+.pc-card + .pc-card::before,
+.pc-card + .pc-card::after {
+  content: '';
+  position: absolute;
+  top: -0.6rem;
+  height: 0.6rem;
+  border-left: 2px dotted rgba(255, 255, 255, 0.75);
+}
+.pc-card + .pc-card::before {
+  left: 14%;
+}
+.pc-card + .pc-card::after {
+  right: 14%;
+}
+.pc-code {
+  background: var(--ink);
+  border-radius: 14px;
+  overflow: hidden;
+  color: #e8ecff;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.85rem;
+  box-shadow: 0 30px 50px -28px rgba(5, 10, 40, 0.8);
+}
+.pc-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.pc-bar i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+}
+.pc-bar i:last-of-type {
+  margin-right: 0.4rem;
+}
+.pc-code ol {
+  margin: 0;
+  padding: 0.7rem 0;
+  list-style: none;
+  counter-reset: ln;
+}
+.pc-code li {
+  counter-increment: ln;
+  display: flex;
+  align-items: center;
+  min-height: 1.9rem;
+  padding-right: 0.9rem;
+  white-space: pre;
+  overflow: hidden;
+  border-left: 2px solid transparent;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.pc-code li::before {
+  content: counter(ln);
+  flex: none;
+  width: 2.2rem;
+  padding-right: 0.9rem;
+  text-align: right;
+  color: rgba(255, 255, 255, 0.28);
+}
+.pc-code li.is-active {
+  background: rgba(255, 255, 255, 0.07);
+  border-left-color: var(--coral);
+}
+.tk-kw { color: #ff9e87; }
+.tk-fn { color: #9cb8ff; }
+.tk-str { color: #ffd27a; }
+.tk-id { color: #ffffff; }
+.tk-op { color: rgba(255, 255, 255, 0.6); }
+.tk-cm { color: rgba(255, 255, 255, 0.4); }
+.caret {
+  display: inline-block;
+  width: 0.5rem;
+  height: 1.05em;
+  margin-left: 2px;
+  background: var(--coral);
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret {
+  50% { opacity: 0; }
+}
+@media (max-width: 860px) {
+  .punch {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pc-chain {
+    display: none;
+  }
+}
+
+/* ---------- Type ---------- */
+.wordmark,
+.product-price,
+.price-big,
+.feature-cell strong,
+.summary-total {
+  font-family: var(--font-display);
+}
+.section-head h2 {
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+}
+.feature-cell strong {
+  font-size: 1.85rem;
+  font-weight: 700;
+}
+.tile h3 {
+  font-size: 1.6rem;
+}
+
+/* Section labels: plain words in the section's dye, not a badge. */
+.tag {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--dye-deep, var(--blue-strong));
+  margin-bottom: var(--space-3);
+}
+.band .tag,
+.page-head .tag {
+  background: none;
+  border: 0;
+  color: rgba(255, 255, 255, 0.85);
+}
+/* The software dye is the band's own blue, so its dot goes white. */
+.page-head[data-dye='indigo'] .tag-dot {
+  background: #fff;
+}
+
+/* ---------- Nav: a coral thread under the current page ---------- */
+@media (min-width: 1061px) {
+  .main-nav a {
+    position: relative;
+  }
+  .main-nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.1rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--coral);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease-out);
+  }
+  .main-nav a:hover::after,
+  .main-nav a.active::after {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- Scroll story: the headline and a self-weaving swatch ---------- */
+.story-text {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+.story-word {
+  color: #cdd2e0;
+}
+/* The story's candle: sketched, poured, then lit, as the section scrolls. */
+.sketch-candle {
+  width: clamp(7rem, 12vw, 9rem);
+  height: auto;
+  overflow: visible;
+}
+.sketch-candle .sk-guide {
+  fill: none;
+  stroke: var(--blue-line);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 4;
+  opacity: calc(1 - var(--p2));
+}
+.sketch-candle .sk-ink {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1.2;
+  stroke-dashoffset: calc(1.1 - var(--p1) * 1.1);
+}
+.sketch-candle .sk-wax {
+  fill: var(--coral);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scaleY(var(--p2));
+}
+.sketch-candle .sk-label {
+  opacity: clamp(0, calc(var(--p2) * 2 - 1), 1);
+}
+.sketch-candle .sk-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scale(var(--p3));
+}
+.sketch-candle .sk-flame-inner {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 1.8s ease-in-out infinite;
+}
+.sketch-candle .sk-glow {
+  opacity: var(--p3);
+}
+.story-steps li.active {
+  border-color: var(--blue-strong);
+}
+
+/* ---------- Product cards ---------- */
+.product {
+  transition:
+    transform 0.45s var(--ease-spring),
+    box-shadow 0.45s var(--ease-out),
+    border-color 0.3s;
+}
+.product:hover {
+  transform: translateY(-8px);
+  border-color: transparent;
+  box-shadow: var(--lift-shadow);
+}
+.product:hover .product-title {
+  color: var(--blue-deep);
+}
+.product-title {
+  transition: color 0.2s;
+}
+/* Two stacked photos: the second fades in on hover. */
+.product-media .product-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    opacity 0.5s ease,
+    transform 0.9s var(--ease-out);
+}
+.product-media .product-img-b {
+  opacity: 0;
+  transform: scale(1.08);
+}
+.product:hover .product-media .product-img-b {
+  opacity: 1;
+  transform: scale(1.02);
+}
+.product:hover .product-media:has(.product-img-b) .product-img-a {
+  opacity: 0;
+}
+.quick-add {
+  transition:
+    opacity 0.25s,
+    transform 0.4s var(--ease-spring),
+    background-color 0.2s;
+}
+
+/* ---------- Bento tiles ---------- */
+.tile {
+  transition:
+    transform 0.45s var(--ease-spring),
+    box-shadow 0.4s var(--ease-out);
+}
+.tile:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--lift-shadow);
+}
+.tile-go {
+  transition:
+    transform 0.45s var(--ease-spring),
+    background-color 0.2s,
+    color 0.2s;
+}
+.tile:hover .tile-go {
+  background: var(--ink);
+  color: #fff;
+}
+.tile-dark:hover .tile-go,
+.tile-blue:hover .tile-go {
+  background: #fff;
+  color: var(--ink);
+}
+/* The product thumbnails fan out like swatches in a hand. */
+.tile-stack span {
+  transition: transform 0.5s var(--ease-spring);
+}
+.tile:hover .tile-stack span:nth-child(1) {
+  transform: rotate(calc(var(--r, 0deg) - 6deg)) translateY(-4px);
+}
+.tile:hover .tile-stack span:nth-child(2) {
+  transform: rotate(var(--r, 0deg)) translateY(-10px);
+}
+.tile:hover .tile-stack span:nth-child(3) {
+  transform: rotate(calc(var(--r, 0deg) + 6deg)) translateY(-4px);
+}
+
+/* ---------- Journal posts and the designs gallery ---------- */
+.post-card,
+.design {
+  transition:
+    transform 0.45s var(--ease-spring),
+    box-shadow 0.4s var(--ease-out),
+    border-color 0.3s;
+}
+.post-card:hover,
+.design:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--lift-shadow);
+}
+.post-card .post-cover,
+.design-media {
+  overflow: hidden;
+}
+.post-cover img,
+.post-cover .swatch,
+.design-media img,
+.design-media .swatch {
+  transition: transform 0.9s var(--ease-out);
+}
+.post-card:hover .post-cover img,
+.post-card:hover .post-cover .swatch,
+.design:hover .design-media img,
+.design:hover .design-media .swatch {
+  transform: scale(1.06);
+}
+
+::selection {
+  background: rgba(47, 107, 240, 0.22);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sketch-candle .sk-flame-inner {
+    animation: none;
+  }
+}

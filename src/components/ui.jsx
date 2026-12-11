@@ -25,9 +25,9 @@ import { useCart } from '../context/CartContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 
 /* ---------- Page heading (blue band) ---------- */
-export function PageHead({ title, lede, dye, tag, children }) {
-  return (
-    <header className="page-head" data-dye={dye}>
+export function PageHead({ title, lede, dye, tag, children, scene }) {
+  const text = (
+    <>
       {tag && (
         <span className="tag">
           {dye && <span className="tag-dot" />}
@@ -37,6 +37,21 @@ export function PageHead({ title, lede, dye, tag, children }) {
       <h1>{title}</h1>
       {lede && <p className="lede">{lede}</p>}
       {children}
+    </>
+  );
+  if (!scene) {
+    return (
+      <header className="page-head" data-dye={dye}>
+        {text}
+      </header>
+    );
+  }
+  return (
+    <header className="page-head has-scene" data-dye={dye}>
+      <div className="page-head-text">{text}</div>
+      <div className="page-head-scene" aria-hidden="true">
+        {scene}
+      </div>
     </header>
   );
 }
@@ -265,15 +280,23 @@ export function ProductCard({ product }) {
     toast({ message: `Added ${product.title} to your basket.`, action: { label: 'View basket', to: '/basket' } });
   }
 
+  const secondImage = product.images?.[1];
   return (
-    <article className="product">
+    <article className="product" data-section={product.section}>
       <div className="product-media">
         {product.madeToOrder ? (
           <span className="product-badge">Made to order</span>
         ) : product.stock > 0 && product.stock < 5 ? (
           <span className="product-badge">Only {product.stock} left</span>
         ) : null}
-        {product.images?.[0] ? <img src={product.images[0]} alt="" loading="lazy" /> : <Swatch title={product.title} section={product.section} />}
+        {product.images?.[0] ? (
+          <img className="product-img product-img-a" src={product.images[0]} alt="" loading="lazy" />
+        ) : (
+          <Swatch title={product.title} section={product.section} />
+        )}
+        {secondImage && (
+          <img className="product-img product-img-b" src={secondImage} alt="" loading="lazy" aria-hidden="true" />
+        )}
         {!soldOut && (
           <button type="button" className="quick-add" onClick={quickAdd} aria-label={`Add ${product.title} to basket`}>
             <ShoppingBag size={16} aria-hidden="true" /> Add to basket

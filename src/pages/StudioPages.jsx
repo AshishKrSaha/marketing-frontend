@@ -4,6 +4,7 @@ import { useApi } from '../lib/api.js';
 import { useSettings } from '../context/SettingsContext.jsx';
 import EnquiryForm from '../components/EnquiryForm.jsx';
 import { PageHead, Planned } from '../components/ui.jsx';
+import { Broadcast, FilmStrip, FloorPlan } from '../components/StudioScenes.jsx';
 
 export function YouTube() {
   const settings = useSettings();
@@ -14,6 +15,7 @@ export function YouTube() {
     <div className="page">
       <PageHead
         tag="YouTube"
+        scene={<FilmStrip />}
         title="Watch us make things"
         lede="Candle pours, shoe painting, knitting and the software side of the studio, on our YouTube channel."
       >
@@ -50,6 +52,7 @@ export function Advertise() {
     <div className="page">
       <PageHead
         tag="Advertising"
+        scene={<Broadcast />}
         title="Advertise your app with us"
         lede={
           settings.advertisingIntro ||
@@ -97,6 +100,7 @@ export function RoomSharing() {
     <div className="page">
       <PageHead
         tag="Studio tool"
+        scene={<FloorPlan />}
         title="Room sharing helper"
         lede="Our room sharing helper is a separate service we’re building. You’ll open it from this page."
       >

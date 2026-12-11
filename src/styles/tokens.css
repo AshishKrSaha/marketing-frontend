@@ -13,7 +13,7 @@
   --blue-tint: #eaf0fe;     /* tag fills, soft panels */
   --blue-line: #c9d7fb;
 
-  --ink: #070c0f;           /* headings, dark band, nav CTA */
+  --ink: #141b3d;           /* indigo-black: headings, dark band, nav CTA */
   --ink-2: #1c2430;
   --muted: #5b6270;
   --faint: #8a909c;
@@ -34,6 +34,8 @@
   --amber-tint: #fdf3dc;
 
   --font: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --yarn-gold: #f2c230;     /* the shuttle's thread; used nowhere else */
 
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;

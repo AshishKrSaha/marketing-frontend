@@ -2,6 +2,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useApi } from '../lib/api.js';
 import { SECTIONS } from '../lib/constants.js';
 import { DesignCard, Empty, ErrorNote, Loading, PageHead, PostCard, ProductCard } from '../components/ui.jsx';
+import { CandleShelf, WashingLine } from '../components/Scenes.jsx';
 
 const COPY = {
   crafts: {
@@ -35,7 +36,13 @@ export default function Shop({ section }) {
 
   return (
     <div className="page" data-dye={meta.dye}>
-      <PageHead tag={copy.tag} title={copy.title} lede={copy.lede} dye={meta.dye}>
+      <PageHead
+        tag={copy.tag}
+        title={copy.title}
+        lede={copy.lede}
+        dye={meta.dye}
+        scene={section === 'clothes' ? <WashingLine /> : <CandleShelf />}
+      >
         {categories.data?.length > 0 && (
           <div className="chip-row" role="group" aria-label="Filter by category" style={{ margin: 'var(--space-5) 0 0' }}>
             <button type="button" className="chip" aria-pressed={!category} onClick={() => pick('')}>

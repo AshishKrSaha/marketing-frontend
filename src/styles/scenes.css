@@ -1,0 +1,1005 @@
+/* Page-head scenes for Journal, YouTube, Advertise, Room sharing, Meetings and Request a design.
+   Every animation runs from its starting state to the element's resting style, so with
+   reduced motion (animations off) each scene shows its finished picture. */
+
+@keyframes scene-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+@keyframes ink-draw {
+  from {
+    stroke-dashoffset: 1.1;
+  }
+}
+@keyframes wash-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Journal: the notebook ---------- */
+.notebook {
+  display: grid;
+  place-items: center;
+  padding-block: 0.75rem;
+  cursor: pointer;
+  user-select: none;
+}
+.nb-book {
+  position: relative;
+  width: min(100%, 30rem);
+  aspect-ratio: 3 / 2;
+  perspective: 1800px;
+  transform: rotate(-2deg);
+  animation: scene-rise 0.8s var(--ease-out) both;
+}
+/* The cover, showing round the edges of the pages. */
+.nb-book::before {
+  content: '';
+  position: absolute;
+  inset: -9px -11px;
+  border-radius: 12px;
+  background: var(--ink);
+  box-shadow: 0 34px 50px -26px rgba(5, 10, 40, 0.75);
+}
+/* The fold in the middle. */
+.nb-book::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 45%, rgba(20, 27, 61, 0.16) 50%, transparent 55%);
+}
+.nb-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  background:
+    linear-gradient(90deg, rgba(20, 27, 61, 0.07), transparent 14%),
+    repeating-linear-gradient(180deg, transparent 0 17px, rgba(47, 107, 240, 0.14) 17px 18px) 0 9px / 100% 100% no-repeat,
+    #fffaf1;
+  border-radius: 0 6px 6px 0;
+}
+.nb-base {
+  width: 50%;
+}
+.nb-left,
+.nb-back {
+  border-radius: 6px 0 0 6px;
+  background:
+    linear-gradient(270deg, rgba(20, 27, 61, 0.07), transparent 14%),
+    repeating-linear-gradient(180deg, transparent 0 17px, rgba(47, 107, 240, 0.14) 17px 18px) 0 9px / 100% 100% no-repeat,
+    #fffaf1;
+}
+.nb-left {
+  left: 0;
+}
+.nb-right {
+  left: 50%;
+}
+.nb-leaf {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+  transition:
+    transform 1s var(--ease-out),
+    z-index 0s 0.45s;
+}
+.nb-leaf.top {
+  transform: rotateY(calc(var(--peel, 0) * -34deg));
+  transition:
+    transform 0.35s var(--ease-out),
+    z-index 0s 0.45s;
+}
+.nb-leaf.turned {
+  transform: rotateY(-180deg);
+  transition:
+    transform 1s var(--ease-out),
+    z-index 0s 0.45s;
+}
+.nb-back {
+  transform: rotateY(180deg);
+}
+.nb-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.nb-svg .ink {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1.2;
+}
+.nb-svg .ink-hand {
+  stroke: rgba(20, 27, 61, 0.45);
+  stroke-width: 1.4;
+}
+.nb-svg .wash {
+  opacity: 0.28;
+}
+.nb-face.shown .ink {
+  animation: ink-draw 0.9s ease-out both;
+  animation-delay: calc(0.45s + var(--d, 0s));
+}
+.nb-face.shown .wash {
+  animation: wash-in 0.6s ease-out both;
+  animation-delay: 1.4s;
+}
+.nb-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  fill: var(--ink);
+}
+.nb-tile-a {
+  fill: var(--blue);
+}
+.nb-tile-b {
+  fill: var(--coral);
+}
+
+/* ---------- YouTube: the filmstrip ---------- */
+.film {
+  --played: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1rem;
+  animation: scene-rise 0.8s var(--ease-out) both;
+}
+.fs-strip {
+  position: relative;
+  padding: 18px 0;
+  overflow: hidden;
+  background: var(--ink);
+  transform: rotate(-4deg);
+  margin-inline: -1rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  box-shadow: 0 30px 40px -30px rgba(5, 10, 40, 0.8);
+}
+/* Sprocket holes along both edges */
+.fs-strip::before,
+.fs-strip::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background: repeating-linear-gradient(90deg, transparent 0 7px, rgba(255, 255, 255, 0.85) 7px 16px, transparent 16px 22px);
+  border-radius: 2px;
+}
+.fs-strip::before {
+  top: 6px;
+}
+.fs-strip::after {
+  bottom: 6px;
+}
+.fs-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.fs-frame {
+  flex: none;
+  width: 11.5rem;
+  aspect-ratio: 16 / 9;
+  margin-right: 10px;
+  border-radius: 4px;
+  overflow: hidden;
+  transition:
+    transform 0.45s var(--ease-spring),
+    box-shadow 0.3s;
+}
+.fs-frame svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.fs-frame:hover {
+  position: relative;
+  z-index: 2;
+  transform: translateY(-8px) scale(1.1) rotate(1.5deg);
+  box-shadow: 0 18px 30px -12px rgba(5, 10, 40, 0.7);
+}
+.clip-pour {
+  stroke-dasharray: 6 5;
+  animation: pour-flow 0.6s linear infinite;
+}
+@keyframes pour-flow {
+  to {
+    stroke-dashoffset: -11;
+  }
+}
+.clip-wax {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: wax-fill 4s ease-in-out infinite alternate;
+}
+@keyframes wax-fill {
+  from {
+    transform: scaleY(0.35);
+  }
+}
+.clip-brush,
+.clip-needles {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: clip-dab 1.6s ease-in-out infinite;
+}
+@keyframes clip-dab {
+  50% {
+    transform: translate(-3px, 3px) rotate(-4deg);
+  }
+}
+.clip-code path {
+  stroke-dasharray: 40;
+  animation: clip-type 3.2s steps(8) infinite;
+}
+@keyframes clip-type {
+  from {
+    stroke-dashoffset: 40;
+  }
+  60%,
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.fs-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: min(100%, 24rem);
+  justify-self: center;
+}
+.fs-play {
+  flex: none;
+  width: 0;
+  height: 0;
+  border-block: 7px solid transparent;
+  border-left: 11px solid #fff;
+}
+.fs-track-line {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.3);
+}
+.fs-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--played) * 100%);
+  border-radius: inherit;
+  background: var(--coral);
+}
+.fs-fill::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 0 0 0 4px rgba(236, 131, 101, 0.3);
+}
+
+/* ---------- Advertise: the broadcast ---------- */
+.broadcast {
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  height: clamp(17rem, 26vw, 21rem);
+}
+.bc-waves i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 11rem;
+  height: 11rem;
+  margin: -5.5rem 0 0 -5.5rem;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  opacity: 0;
+  animation: wave-out 3s ease-out infinite;
+}
+.bc-waves i:nth-child(2) {
+  animation-delay: 1s;
+}
+.bc-waves i:nth-child(3) {
+  animation-delay: 2s;
+}
+@keyframes wave-out {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+.bc-person {
+  position: absolute;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin: -1.3rem 0 0 -1.3rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.3);
+  overflow: visible;
+  animation:
+    person-in 0.6s var(--ease-spring) backwards,
+    nod 3s ease-in-out infinite;
+  animation-delay: calc(0.4s + var(--i) * 0.08s), calc(1.1s + var(--i) * 0.12s);
+  transition: scale 0.3s var(--ease-spring);
+}
+@keyframes person-in {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+@keyframes nod {
+  0%,
+  30%,
+  60%,
+  100% {
+    transform: none;
+  }
+  42% {
+    transform: translateY(-4px) scale(1.08);
+  }
+}
+/* Head and shoulders, clipped to the circle */
+.bc-head {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.bc-head::before,
+.bc-head::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  background: var(--c);
+  border-radius: 50%;
+}
+.bc-head::before {
+  width: 38%;
+  height: 38%;
+  top: 18%;
+  translate: -50% 0;
+}
+.bc-head::after {
+  width: 78%;
+  height: 60%;
+  top: 62%;
+  translate: -50% 0;
+}
+.bc-react {
+  position: absolute;
+  left: 50%;
+  top: -0.4rem;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-left: -0.8rem;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--coral);
+  box-shadow: 0 6px 14px -6px rgba(5, 10, 40, 0.6);
+  opacity: 0;
+  animation: react 3s ease-out infinite;
+  animation-delay: calc(1.1s + var(--i) * 0.12s);
+}
+.bc-person:nth-child(4n + 2) .bc-react {
+  color: #d9a400;
+}
+.bc-person:nth-child(4n + 3) .bc-react {
+  color: var(--violet);
+}
+.bc-person:nth-child(4n + 4) .bc-react {
+  color: var(--blue);
+}
+@keyframes react {
+  0%,
+  30% {
+    opacity: 0;
+    transform: translateY(0) scale(0.3);
+  }
+  42% {
+    opacity: 1;
+    transform: translateY(-16px) scale(1);
+  }
+  75% {
+    opacity: 1;
+    transform: translateY(-24px) scale(1);
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translateY(-34px) scale(0.9);
+  }
+}
+.bc-person:hover {
+  scale: 1.18;
+}
+.bc-phone {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8.6rem;
+  aspect-ratio: 9 / 17;
+  translate: -50% -50%;
+  padding: 1.6rem 0.65rem 0.65rem;
+  border-radius: 1.5rem;
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 5px var(--ink),
+    0 30px 50px -20px rgba(5, 10, 40, 0.7);
+  transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.5s var(--ease-out);
+  animation: scene-rise 0.8s var(--ease-out) both;
+  display: grid;
+  align-content: start;
+  gap: 0.55rem;
+}
+.bc-notch {
+  position: absolute;
+  top: 0.55rem;
+  left: 50%;
+  width: 2.4rem;
+  height: 0.45rem;
+  margin-left: -1.2rem;
+  border-radius: 1rem;
+  background: var(--ink);
+}
+.bc-app {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.bc-icon {
+  position: relative;
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 0.55rem;
+  background: var(--blue);
+}
+.bc-icon i {
+  position: absolute;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 0.22rem;
+  top: 0.4rem;
+  left: 0.4rem;
+  background: #fff;
+}
+.bc-icon i + i {
+  top: 0.78rem;
+  left: 0.78rem;
+  background: var(--coral);
+}
+.bc-lines {
+  flex: 1;
+  display: grid;
+  gap: 0.25rem;
+}
+.bc-lines i {
+  height: 0.32rem;
+  border-radius: 1rem;
+  background: rgba(20, 27, 61, 0.75);
+}
+.bc-lines i + i {
+  width: 65%;
+  background: rgba(20, 27, 61, 0.2);
+}
+.bc-get {
+  flex: none;
+  padding: 0.18rem 0.5rem;
+  border-radius: 1rem;
+  background: var(--blue);
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 800;
+  animation: tap 3s ease-in-out infinite;
+}
+@keyframes tap {
+  0%,
+  8%,
+  100% {
+    transform: none;
+  }
+  4% {
+    transform: scale(0.85);
+  }
+}
+.bc-shots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+}
+.bc-shots i {
+  aspect-ratio: 9 / 16;
+  border-radius: 0.45rem;
+  background: linear-gradient(160deg, #dbe6ff, #f1ecff);
+}
+.bc-shots i + i {
+  background: linear-gradient(160deg, #ffe4da, #fff4ea);
+}
+.bc-stars {
+  display: flex;
+  gap: 2px;
+  color: #e0aa00;
+}
+.bc-stars svg {
+  fill: currentColor;
+}
+
+/* ---------- Room sharing: the floor plan ---------- */
+.floorplan {
+  transform: perspective(1000px) rotateX(16deg);
+  filter: drop-shadow(0 24px 24px rgba(5, 10, 40, 0.3));
+}
+.fp-floor {
+  fill: rgba(14, 28, 110, 0.35);
+  transition: fill 0.3s;
+}
+.fp-lamp {
+  fill: rgba(255, 214, 140, 0.28);
+  pointer-events: none;
+  animation: wash-in 0.8s ease-out both;
+  animation-delay: var(--light);
+}
+.fp-room:hover .fp-floor {
+  fill: rgba(255, 214, 140, 0.4);
+}
+.fp-walls {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1.2;
+  animation: ink-draw 1.6s ease-in-out both;
+}
+.fp-swing {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.5);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+  animation: wash-in 0.5s 1.4s both;
+}
+.fp-furniture {
+  fill: rgba(255, 255, 255, 0.16);
+  stroke: rgba(255, 255, 255, 0.7);
+  stroke-width: 1.5;
+  animation: wash-in 0.5s ease-out both;
+  animation-delay: 1.2s;
+}
+.fp-furniture .fp-soft,
+.fp-soft {
+  fill: rgba(255, 255, 255, 0.35);
+  stroke: none;
+}
+.fp-line {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.6);
+  stroke-width: 1.5;
+}
+.fp-mover {
+  animation: move-in 1.3s ease-in-out both;
+  animation-delay: var(--at);
+}
+@keyframes move-in {
+  0% {
+    opacity: 0;
+    transform: translate(var(--x0), var(--y0));
+  }
+  10% {
+    opacity: 1;
+  }
+  55% {
+    transform: translate(var(--x1), var(--y1));
+  }
+  100% {
+    transform: none;
+  }
+}
+.fp-token {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 0.35s var(--ease-spring);
+}
+.fp-token circle:first-child {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.fp-room:hover .fp-token {
+  transform: translateY(-6px) scale(1.2);
+}
+
+/* ---------- Meetings: the call ---------- */
+.meet {
+  --amp: 0.12;
+  position: relative;
+  padding-top: 1.75rem;
+}
+.cl-window {
+  border-radius: 20px;
+  background: var(--ink);
+  padding: 0.75rem;
+  box-shadow: 0 34px 50px -26px rgba(5, 10, 40, 0.8);
+  animation: scene-rise 0.8s var(--ease-out) both;
+}
+.cl-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.cl-tile {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.9rem;
+  aspect-ratio: 4 / 3.4;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #2a3466, #1b2350);
+  overflow: hidden;
+}
+.cl-you {
+  background: linear-gradient(160deg, #3b2f7a, #241d55);
+}
+.cl-avatar {
+  position: relative;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.cl-avatar i {
+  position: absolute;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 0.4rem;
+  top: 0.95rem;
+  left: 0.95rem;
+  background: #fff;
+}
+.cl-avatar i + i {
+  top: 1.6rem;
+  left: 1.6rem;
+  background: var(--coral);
+}
+/* The studio speaks in turns: a ring pulses while it talks */
+.cl-us .cl-avatar {
+  animation: speaking 5s ease-in-out infinite;
+}
+@keyframes speaking {
+  0%,
+  55%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+  10%,
+  45% {
+    box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.35);
+  }
+}
+.cl-avatar-you {
+  background: var(--violet);
+  overflow: hidden;
+  box-shadow: 0 0 0 calc(var(--amp) * 8px) rgba(255, 255, 255, 0.35);
+}
+.cl-avatar-you::before,
+.cl-avatar-you::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  border-radius: 50%;
+  background: #cbbff7;
+  translate: -50% 0;
+}
+.cl-avatar-you::before {
+  width: 38%;
+  height: 38%;
+  top: 18%;
+}
+.cl-avatar-you::after {
+  width: 78%;
+  height: 60%;
+  top: 64%;
+}
+.cl-wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 1.8rem;
+}
+.cl-us .cl-wave {
+  animation: talk-turns 5s ease-in-out infinite;
+}
+@keyframes talk-turns {
+  0%,
+  55%,
+  100% {
+    transform: scaleY(0.15);
+  }
+  10%,
+  45% {
+    transform: none;
+  }
+}
+.cl-you .cl-wave {
+  transform: scaleY(calc(0.1 + var(--amp)));
+}
+.cl-wave i {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: #fff;
+  animation: bar calc(0.45s + var(--k) * 0.4s) ease-in-out infinite alternate;
+  animation-delay: var(--d);
+}
+@keyframes bar {
+  from {
+    transform: scaleY(0.2);
+  }
+}
+.cl-name {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.5rem;
+  padding: 0.12rem 0.5rem;
+  border-radius: 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.cl-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  padding-top: 0.75rem;
+}
+.cl-controls span {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  transition:
+    transform 0.3s var(--ease-spring),
+    background-color 0.2s;
+}
+.cl-controls span:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.22);
+}
+.cl-controls .cl-end {
+  width: 3rem;
+  border-radius: 1.2rem;
+  background: #e5484d;
+}
+.cl-controls .cl-end:hover {
+  background: #f05a5f;
+}
+.cl-date {
+  position: absolute;
+  top: 0;
+  right: 1rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.9rem 0.55rem 0.55rem;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 16px 30px -14px rgba(5, 10, 40, 0.6);
+  animation: date-drop 0.7s var(--ease-spring) both;
+  animation-delay: 0.9s;
+}
+@keyframes date-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-18px) rotate(-6deg);
+  }
+}
+.cl-date-icon {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 10px;
+  background: #e8f0ff;
+  color: var(--blue-strong, var(--blue));
+}
+.cl-date b {
+  display: block;
+  font-size: 0.85rem;
+  line-height: 1.2;
+}
+.cl-date small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--muted, #5b6386);
+}
+
+/* ---------- Request a design: the painted sneaker ---------- */
+.paint {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+}
+.ps-shoe {
+  width: 100%;
+  overflow: visible;
+}
+.ps-shadow {
+  fill: rgba(10, 20, 80, 0.25);
+}
+.ps-a {
+  fill: var(--paint-a);
+  transition: fill 0.5s ease;
+}
+.ps-b {
+  fill: var(--paint-b);
+  transition: fill 0.5s ease;
+}
+.ps-wipe {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  animation: wipe 1.3s ease-in-out both;
+  animation-delay: 1.3s;
+}
+@keyframes wipe {
+  from {
+    transform: scaleX(0);
+  }
+}
+.ps-ink path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1.2;
+  animation: ink-draw 1.1s ease-out both;
+  animation-delay: var(--d, 0s);
+}
+.ps-ink .ps-stitch {
+  stroke: rgba(255, 255, 255, 0.8);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+  animation: wash-in 0.5s 2.4s both;
+}
+.ps-ink .ps-lace {
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-dasharray: none;
+  animation: wash-in 0.4s 2.4s both;
+}
+.ps-eyelet {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  animation: wash-in 0.4s 2.4s both;
+}
+.ps-brush-wrap {
+  animation: brush-sweep 1.5s ease-in-out both;
+  animation-delay: 1.2s;
+}
+@keyframes brush-sweep {
+  0% {
+    opacity: 0;
+    transform: translate(-250px, 70px);
+  }
+  15% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-130px, 48px);
+  }
+}
+.ps-swatches {
+  display: flex;
+  gap: 0.6rem;
+}
+.ps-swatches button {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%);
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.6),
+    0 6px 12px -6px rgba(5, 10, 40, 0.6);
+  cursor: pointer;
+  transition: transform 0.3s var(--ease-spring);
+  animation: person-in 0.5s var(--ease-spring) backwards;
+  animation-delay: 2.6s;
+}
+.ps-swatches button:nth-child(2) {
+  animation-delay: 2.68s;
+}
+.ps-swatches button:nth-child(3) {
+  animation-delay: 2.76s;
+}
+.ps-swatches button:nth-child(4) {
+  animation-delay: 2.84s;
+}
+.ps-swatches button:nth-child(5) {
+  animation-delay: 2.92s;
+}
+.ps-swatches button:hover {
+  transform: translateY(-4px) scale(1.12);
+}
+.ps-swatches button.on {
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 5px rgba(20, 27, 61, 0.4);
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 860px) {
+  .broadcast {
+    height: 17rem;
+    margin-inline: auto;
+    max-width: 22rem;
+  }
+  .fs-frame {
+    width: 9rem;
+  }
+}
+@media (max-width: 560px) {
+  .bc-phone {
+    width: 6.6rem;
+    padding-top: 1.3rem;
+  }
+  .bc-person {
+    width: 2.2rem;
+    height: 2.2rem;
+    margin: -1.1rem 0 0 -1.1rem;
+  }
+  .cl-tile {
+    aspect-ratio: auto;
+    padding: 1.1rem 0 2.4rem;
+    gap: 0.7rem;
+  }
+}
+
+/* ---------- Reduced motion: every scene shows its finished picture ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .scene *,
+  .scene *::before,
+  .scene *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .bc-react {
+    opacity: 1;
+    transform: translateY(-14px);
+  }
+}

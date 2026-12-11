@@ -6,6 +6,7 @@ import { BRAND } from '../lib/constants.js';
 import { prefersReducedMotion } from '../lib/motion.js';
 import { useSettings } from '../context/SettingsContext.jsx';
 import { RiseWords } from './Motion.jsx';
+import HeroStudio from './HeroStudio.jsx';
 import { Status, Swatch } from './ui.jsx';
 
 /* ---------- Pointer helpers ---------- */
@@ -39,14 +40,6 @@ function usePointerVars(ref, write) {
   }, [ref, write]);
 }
 
-const writeSpotlight = (el, e) => {
-  const glow = el.querySelector('.hero-glow');
-  if (!glow) return;
-  const r = glow.getBoundingClientRect();
-  glow.style.setProperty('--mx', `${e.clientX - r.left}px`);
-  glow.style.setProperty('--my', `${e.clientY - r.top}px`);
-};
-
 const writeParallax = (el, e) => {
   const r = el.getBoundingClientRect();
   el.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
@@ -56,18 +49,13 @@ const writeParallax = (el, e) => {
 /* ---------- Hero ---------- */
 export function Hero() {
   const ref = useRef(null);
-  usePointerVars(ref, writeSpotlight);
   return (
     <section className="hero band" ref={ref}>
-      <div className="hero-glow" aria-hidden="true" />
       <div className="page hero-grid">
-        <div>
-          <span className="tag">Crafts, clothing &amp; software studio</span>
+        <div className="hero-copy">
           <h1>
             <RiseWords text="We make things by hand and build software that works" />
           </h1>
-        </div>
-        <div>
           <ul className="hero-points">
             <li>Candles, painted shoes and knitwear from our workshop</li>
             <li>Custom designs made to your size, colours and idea</li>
@@ -79,6 +67,7 @@ export function Hero() {
             <Link to="/crafts" className="btn btn-ghost">Shop the workshop</Link>
           </div>
         </div>
+        <HeroStudio heroRef={ref} />
       </div>
     </section>
   );

@@ -3,6 +3,7 @@ import { useApi } from '../lib/api.js';
 import { formatDate } from '../lib/format.js';
 import { POST_SECTION_OPTIONS } from '../lib/constants.js';
 import { Empty, ErrorNote, Loading, PageHead, PostCard } from '../components/ui.jsx';
+import { Notebook } from '../components/StudioScenes.jsx';
 
 export function Journal() {
   const [params, setParams] = useSearchParams();
@@ -11,7 +12,7 @@ export function Journal() {
 
   return (
     <div className="page">
-      <PageHead tag="Journal" title="Stories from the studio" lede="How we make things, how to look after them, and what we’ve been building.">
+      <PageHead tag="Journal" title="Stories from the studio" lede="How we make things, how to look after them, and what we’ve been building." scene={<Notebook />}>
         <div className="chip-row" role="group" aria-label="Filter posts" style={{ margin: 'var(--space-5) 0 0' }}>
           <button type="button" className="chip" aria-pressed={!section} onClick={() => setParams({})}>
             All posts
